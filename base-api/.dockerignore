@@ -1,0 +1,11 @@
+node_modules
+coverage
+dist
+src/generated
+.env
+.git
+.husky
+tests
+docs
+*.md
+src/**/*.test.ts
