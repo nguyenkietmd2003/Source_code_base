@@ -15,6 +15,10 @@ const commaSeparatedList = z
       .filter((item) => item.length > 0),
   );
 
+function optionalValue<T extends z.ZodType>(schema: T) {
+  return z.preprocess((value) => (value === "" ? undefined : value), schema.optional());
+}
+
 export const SUPPORTED_LOCALES = ["vi", "en"] as const;
 
 export const envSchema = z
@@ -35,9 +39,12 @@ export const envSchema = z
     HEALTH_CHECK_TIMEOUT_MS: z.coerce.number().int().positive().default(2_000),
     DATABASE_URL: z.url(),
     CACHE_DRIVER: z.enum(["redis", "memory"]).default("redis"),
-    REDIS_URL: z.url().optional(),
+    REDIS_URL: optionalValue(z.url()),
     MESSAGE_BUS_DRIVER: z.enum(["rabbitmq", "memory"]).default("rabbitmq"),
-    RABBITMQ_URL: z.url().optional(),
+    RABBITMQ_URL: optionalValue(z.url()),
+    SEARCH_DRIVER: z.enum(["postgres", "elasticsearch"]).default("postgres"),
+    ELASTICSEARCH_URL: optionalValue(z.url()),
+    ELASTICSEARCH_API_KEY: optionalValue(z.string()),
   })
   .superRefine((env, context) => {
     if (env.CACHE_DRIVER === "redis" && env.REDIS_URL === undefined) {
@@ -52,6 +59,13 @@ export const envSchema = z
         code: "custom",
         path: ["RABBITMQ_URL"],
         message: "RABBITMQ_URL is required when MESSAGE_BUS_DRIVER=rabbitmq",
+      });
+    }
+    if (env.SEARCH_DRIVER === "elasticsearch" && env.ELASTICSEARCH_URL === undefined) {
+      context.addIssue({
+        code: "custom",
+        path: ["ELASTICSEARCH_URL"],
+        message: "ELASTICSEARCH_URL is required when SEARCH_DRIVER=elasticsearch",
       });
     }
   });

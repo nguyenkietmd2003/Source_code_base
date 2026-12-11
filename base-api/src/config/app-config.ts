@@ -27,6 +27,12 @@ export type AppConfig = {
   };
   redis: { enabled: true; url: string } | { enabled: false };
   rabbitMq: { enabled: true; url: string } | { enabled: false };
+  search: { driver: "postgres" } | { driver: "elasticsearch"; elasticsearch: ElasticsearchConfig };
+};
+
+export type ElasticsearchConfig = {
+  url: string;
+  apiKey?: string;
 };
 
 export function toAppConfig(env: Env): AppConfig {
@@ -56,5 +62,17 @@ export function toAppConfig(env: Env): AppConfig {
       env.MESSAGE_BUS_DRIVER === "rabbitmq" && env.RABBITMQ_URL !== undefined
         ? { enabled: true, url: env.RABBITMQ_URL }
         : { enabled: false },
+    search: toSearchConfig(env),
   };
+}
+
+function toSearchConfig(env: Env): AppConfig["search"] {
+  if (env.SEARCH_DRIVER !== "elasticsearch" || env.ELASTICSEARCH_URL === undefined) {
+    return { driver: "postgres" };
+  }
+  const elasticsearch: ElasticsearchConfig =
+    env.ELASTICSEARCH_API_KEY === undefined
+      ? { url: env.ELASTICSEARCH_URL }
+      : { url: env.ELASTICSEARCH_URL, apiKey: env.ELASTICSEARCH_API_KEY };
+  return { driver: "elasticsearch", elasticsearch };
 }

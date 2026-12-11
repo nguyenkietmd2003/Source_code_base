@@ -26,14 +26,19 @@ curl http://localhost:3000/health/live
 curl http://localhost:3000/health/ready
 ```
 
-| Dịch vụ dev                           | Địa chỉ                                                                 |
-| ------------------------------------- | ----------------------------------------------------------------------- |
-| API                                   | http://localhost:3000                                                   |
-| PostgreSQL                            | `localhost:5432` (app/app)                                              |
-| Redis                                 | `localhost:6379`                                                        |
-| RabbitMQ / UI                         | `localhost:5672` / http://localhost:15672 (guest/guest)                 |
-| Mailpit SMTP / UI                     | `localhost:1025` / http://localhost:8025                                |
-| Object storage (RustFS, S3) / console | http://localhost:9000 / http://localhost:9001 (rustfsadmin/rustfsadmin) |
+| Dịch vụ dev                               | Địa chỉ                                                                 |
+| ----------------------------------------- | ----------------------------------------------------------------------- |
+| API                                       | http://localhost:3000                                                   |
+| PostgreSQL                                | `localhost:5432` (app/app)                                              |
+| Redis                                     | `localhost:6379`                                                        |
+| RabbitMQ / UI                             | `localhost:5672` / http://localhost:15672 (guest/guest)                 |
+| Mailpit SMTP / UI                         | `localhost:1025` / http://localhost:8025                                |
+| Object storage (RustFS, S3) / console     | http://localhost:9000 / http://localhost:9001 (rustfsadmin/rustfsadmin) |
+| Elasticsearch / Kibana (profile `search`) | http://localhost:9200 / http://localhost:5601                           |
+
+### Bật Elasticsearch
+
+Trong `.env`: đặt `COMPOSE_PROFILES=search` và `SEARCH_DRIVER=elasticsearch`, rồi chạy lại `pnpm dev:up`. `/health/ready` sẽ kiểm tra thêm `elasticsearch`. Tắt: trả hai biến về rỗng và `postgres`, rồi `docker compose --profile search down`.
 
 ## Lệnh
 

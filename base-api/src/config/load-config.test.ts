@@ -35,6 +35,41 @@ describe("loadConfig", () => {
     expect(config.rabbitMq).toEqual({ enabled: false });
   });
 
+  it("uses postgres search unless elasticsearch is selected", () => {
+    expect(loadConfig(buildTestEnv()).search).toEqual({ driver: "postgres" });
+    expect(() => loadConfig(buildTestEnv({ SEARCH_DRIVER: "elasticsearch" }))).toThrow(
+      /ELASTICSEARCH_URL/,
+    );
+
+    const config = loadConfig(
+      buildTestEnv({
+        SEARCH_DRIVER: "elasticsearch",
+        ELASTICSEARCH_URL: "http://localhost:9200",
+        ELASTICSEARCH_API_KEY: "key",
+      }),
+    );
+
+    expect(config.search).toEqual({
+      driver: "elasticsearch",
+      elasticsearch: { url: "http://localhost:9200", apiKey: "key" },
+    });
+  });
+
+  it("treats empty optional values as missing", () => {
+    const config = loadConfig(
+      buildTestEnv({
+        SEARCH_DRIVER: "elasticsearch",
+        ELASTICSEARCH_URL: "http://localhost:9200",
+        ELASTICSEARCH_API_KEY: "",
+      }),
+    );
+
+    expect(config.search).toEqual({
+      driver: "elasticsearch",
+      elasticsearch: { url: "http://localhost:9200" },
+    });
+  });
+
   it("parses comma separated CORS origins and boolean flags", () => {
     const config = loadConfig(
       buildTestEnv({

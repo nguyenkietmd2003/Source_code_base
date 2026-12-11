@@ -4,6 +4,7 @@ import type { Logger } from "#/shared/application/logger.ts";
 import { createHealthRouter } from "#/shared/http/health.routes.ts";
 import { createHttpApp } from "#/shared/http/create-http-app.ts";
 import { createPrismaClient } from "#/shared/infrastructure/database/create-prisma-client.ts";
+import { ElasticsearchHealthIndicator } from "#/shared/infrastructure/health/elasticsearch-health-indicator.ts";
 import { DatabaseHealthIndicator } from "#/shared/infrastructure/health/database-health-indicator.ts";
 import type { HealthIndicator } from "#/shared/infrastructure/health/health-indicator.ts";
 import { HealthService } from "#/shared/infrastructure/health/health-service.ts";
@@ -75,6 +76,10 @@ async function createInfrastructure(
     const rabbitMq = await connectRabbitMq(config.rabbitMq.url, logger);
     resources.add("rabbitmq", () => rabbitMq.close());
     indicators.push(new RabbitMqHealthIndicator(rabbitMq));
+  }
+
+  if (config.search.driver === "elasticsearch") {
+    indicators.push(new ElasticsearchHealthIndicator(config.search.elasticsearch));
   }
 
   return indicators;

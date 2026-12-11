@@ -14,7 +14,7 @@
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env src/main.ts",
     "dev:up": "node scripts/ensure-env-file.ts && docker compose up -d --wait && pnpm db:migrate:deploy && pnpm dev",
-    "dev:down": "docker compose down",
+    "dev:down": "docker compose --profile \"*\" down",
     "start": "node src/main.ts",
     "build": "prisma generate && tsc --noEmit -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
@@ -50,6 +50,7 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^21.3.0",
     "@eslint/js": "^10.0.1",
+    "@testcontainers/elasticsearch": "^12.2.2",
     "@testcontainers/postgresql": "^12.2.2",
     "@testcontainers/rabbitmq": "^12.2.2",
     "@testcontainers/redis": "^12.2.2",
