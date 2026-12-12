@@ -48,6 +48,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: OpenAPI is up to date
+        run: pnpm openapi:export && git diff --exit-code openapi.json
+
       - name: Unit tests
         run: pnpm test:coverage
 

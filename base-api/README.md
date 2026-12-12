@@ -42,19 +42,20 @@ Trong `.env`: đặt `COMPOSE_PROFILES=search` và `SEARCH_DRIVER=elasticsearch`
 
 ## Lệnh
 
-| Lệnh                                | Việc                                             |
-| ----------------------------------- | ------------------------------------------------ |
-| `pnpm dev`                          | Chạy server (watch), đọc `.env`                  |
-| `pnpm dev:up` / `pnpm dev:down`     | Bật / tắt toàn bộ hạ tầng dev                    |
-| `pnpm lint` / `pnpm lint:fix`       | ESLint (gồm luật kiến trúc)                      |
-| `pnpm format` / `pnpm format:check` | Prettier                                         |
-| `pnpm typecheck`                    | `tsc --noEmit`                                   |
-| `pnpm test` / `pnpm test:coverage`  | Unit test (Vitest)                               |
-| `pnpm test:integration`             | Integration test với Testcontainers (cần Docker) |
-| `pnpm build`                        | Sinh Prisma Client + typecheck code production   |
-| `pnpm db:migrate`                   | Tạo và áp dụng migration (dev)                   |
-| `pnpm db:migrate:deploy`            | Áp dụng migration (CI/production)                |
-| `pnpm db:studio`                    | Prisma Studio                                    |
+| Lệnh                                | Việc                                                                |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| `pnpm dev`                          | Chạy server (watch), đọc `.env`                                     |
+| `pnpm dev:up` / `pnpm dev:down`     | Bật / tắt toàn bộ hạ tầng dev                                       |
+| `pnpm lint` / `pnpm lint:fix`       | ESLint (gồm luật kiến trúc)                                         |
+| `pnpm format` / `pnpm format:check` | Prettier                                                            |
+| `pnpm typecheck`                    | `tsc --noEmit`                                                      |
+| `pnpm test` / `pnpm test:coverage`  | Unit test (Vitest)                                                  |
+| `pnpm test:integration`             | Integration test với Testcontainers (cần Docker)                    |
+| `pnpm build`                        | Sinh Prisma Client + typecheck code production                      |
+| `pnpm openapi:export`               | Ghi `openapi.json` từ Zod schema (frontend sinh client từ file này) |
+| `pnpm db:migrate`                   | Tạo và áp dụng migration (dev)                                      |
+| `pnpm db:migrate:deploy`            | Áp dụng migration (CI/production)                                   |
+| `pnpm db:studio`                    | Prisma Studio                                                       |
 
 Trước khi báo xong một thay đổi: `pnpm lint && pnpm typecheck && pnpm test`.
 

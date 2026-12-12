@@ -31,7 +31,8 @@
     "db:migrate:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
     "postinstall": "prisma generate",
-    "prepare": "node scripts/install-git-hooks.ts"
+    "prepare": "node scripts/install-git-hooks.ts",
+    "openapi:export": "node scripts/export-openapi.ts && prettier --write --log-level warn openapi.json"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
@@ -43,7 +44,8 @@
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
     "redis": "^6.4.0",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "zod-openapi": "^6.0.3"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
