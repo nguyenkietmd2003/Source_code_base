@@ -16,4 +16,4 @@ SPEC mô tả `base-api` và `base-web` là hai repo riêng. Repository hiện t
 ## Hệ quả
 
 - Tách `base-api` thành repo riêng: copy thư mục, chuyển workflow vào `.github/workflows/` của repo mới, bỏ `working-directory` và `paths`.
-- Khi thêm `base-web` (giai đoạn 7) cần một hook ở gốc gọi lint-staged của từng thư mục, vì chỉ một `core.hooksPath` được kích hoạt. Sẽ chốt ở giai đoạn 7.
+- Đã chốt khi thêm `base-web`: hook `pre-commit` của hai dự án giống nhau và chạy `lint-staged` từ gốc Git; `lint-staged` dùng config gần nhất của từng file, nên dự án nào giữ `core.hooksPath` cũng lint đúng cả hai (xem ADR 0005 của base-web).

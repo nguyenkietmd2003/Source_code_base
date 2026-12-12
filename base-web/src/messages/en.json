@@ -1,0 +1,49 @@
+{
+  "Metadata": {
+    "title": "Base Web",
+    "description": "A starting point for web applications"
+  },
+  "Common": {
+    "appName": "Base Web",
+    "toggleNavigation": "Open navigation menu"
+  },
+  "Home": {
+    "title": "A fast start for new projects",
+    "subtitle": "Next.js, shadcn/ui, i18n, dark mode and a typed API client generated from OpenAPI, ready for building features.",
+    "goToDashboard": "Go to dashboard"
+  },
+  "Navigation": {
+    "label": "Main navigation",
+    "dashboard": "Overview"
+  },
+  "Dashboard": {
+    "title": "Overview",
+    "description": "System status and key metrics."
+  },
+  "SystemStatus": {
+    "title": "System status",
+    "description": "Readiness check results from the API.",
+    "ready": "Ready",
+    "notReady": "Not ready",
+    "unreachable": "Cannot reach the API.",
+    "retry": "Retry",
+    "up": "Up",
+    "down": "Down",
+    "duration": "{durationMs} ms"
+  },
+  "ThemeToggle": {
+    "label": "Change theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "LocaleSwitcher": {
+    "label": "Change language",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "backHome": "Back to home"
+  }
+}

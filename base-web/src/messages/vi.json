@@ -1,0 +1,49 @@
+{
+  "Metadata": {
+    "title": "Base Web",
+    "description": "Nền tảng khởi đầu cho ứng dụng web"
+  },
+  "Common": {
+    "appName": "Base Web",
+    "toggleNavigation": "Mở menu điều hướng"
+  },
+  "Home": {
+    "title": "Khởi đầu nhanh cho dự án mới",
+    "subtitle": "Next.js, shadcn/ui, i18n, dark mode và API client có kiểu sinh từ OpenAPI, sẵn sàng để xây tính năng.",
+    "goToDashboard": "Vào trang quản trị"
+  },
+  "Navigation": {
+    "label": "Điều hướng chính",
+    "dashboard": "Tổng quan"
+  },
+  "Dashboard": {
+    "title": "Tổng quan",
+    "description": "Trạng thái hệ thống và các chỉ số chính."
+  },
+  "SystemStatus": {
+    "title": "Trạng thái hệ thống",
+    "description": "Kết quả kiểm tra sẵn sàng của API.",
+    "ready": "Sẵn sàng",
+    "notReady": "Chưa sẵn sàng",
+    "unreachable": "Không kết nối được tới API.",
+    "retry": "Thử lại",
+    "up": "Hoạt động",
+    "down": "Lỗi",
+    "duration": "{durationMs} ms"
+  },
+  "ThemeToggle": {
+    "label": "Đổi giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Theo hệ thống"
+  },
+  "LocaleSwitcher": {
+    "label": "Đổi ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "NotFound": {
+    "title": "Không tìm thấy trang",
+    "backHome": "Về trang chủ"
+  }
+}

@@ -1,0 +1,2 @@
+project_dir="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$(git rev-parse --show-toplevel)" && "$project_dir/node_modules/.bin/lint-staged"
